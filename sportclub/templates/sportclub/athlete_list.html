@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportchilar ro'yxati</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a 60%, #020617);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px 20px;
+            color: #f8fafc;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .media-showcase {
+            width: 100%;
+            max-width: 680px;
+            margin-bottom: 24px;
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .user-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .user-bar strong {
+            color: #38bdf8;
+        }
+
+        .btn-logout {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.28);
+            color: #fecaca;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffffff, #94a3b8);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-add {
+            text-decoration: none;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -4px rgba(16, 185, 129, 0.55);
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 14px;
+            text-decoration: none;
+            color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        li a:hover {
+            border-color: #10b981;
+            transform: translateX(4px);
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .athlete-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .athlete-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sport-tag {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .age-tag {
+            background: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="media-showcase">
+    <div class="media-header">
+        <div class="brand-box">
+            <img src="{% static 'images/jdu_logo.png' %}" alt="JDU Logo" class="jdu-logo">
+            <div>
+                <h3 style="margin: 0; color: #38bdf8;">Japan Digital University</h3>
+                <small style="color: #94a3b8;">SportClub rasmiy portali</small>
+            </div>
+        </div>
+        <div class="profile-box">
+            <div style="text-align: right;">
+                <strong style="display: block;">Loyiha muallifi</strong>
+                <small style="color: #38bdf8;">Talaba profili</small>
+            </div>
+            <img src="{% static 'images/my_photo.jpg' %}" alt="Mening suratim" class="my-photo">
+        </div>
+    </div>
+
+    <video class="club-video" controls>
+        <source src="{% static 'videos/video.mp4' %}" type="video/mp4">
+        Brauzeringiz video tegini qo‘llab-quvvatlamaydi.
+    </video>
+</div>
+
+<div class="container">
+    {% if user.is_authenticated %}
+    <div class="user-bar">
+        <span>👤 Salom, <strong>{{ user.username }}</strong></span>
+        <form method="post" action="{% url 'logout' %}" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout">Chiqish</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="header">
+        <h1>Sportchilar ro'yxati</h1>
+        <a href="{% url 'athlete_create' %}" class="btn-add">+ Yangi sportchi</a>
+    </div>
+
+    <ul>
+        {% for athlete in athletes %}
+            <li>
+                <a href="{% url 'athlete_detail' athlete.id %}">
+                    <span class="athlete-name">{{ athlete.surname }} {{ athlete.name }}</span>
+                    <div class="athlete-meta">
+                        <span class="sport-tag">{{ athlete.sport }}</span>
+                        <span class="age-tag">{{ athlete.age }} yosh</span>
+                        {% if athlete.coach %}
+                            <span class="age-tag">Murabbiy: {{ athlete.coach.name }}</span>
+                        {% endif %}
+                        {% for tournament in athlete.tournaments.all %}
+                            <span class="sport-tag">🏆 {{ tournament.title }}</span>
+                        {% endfor %}
+                    </div>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
